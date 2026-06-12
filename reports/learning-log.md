@@ -86,3 +86,51 @@
 ### First Review Task Tomorrow
 
 闭卷计算一个二维数组元素地址，并解释结构体为什么需要字段间 padding 和末尾 padding。
+
+
+## Day 7
+
+### Three Things I Can Explain Without Notes
+
+1. 8-bit pattern `11111111` 按 unsigned 解释为 `255`，按 two's complement signed
+   解释为 `-1`。
+2. GDB 的 `next` 执行下一行但不进入函数，`step` 会进入函数，`bt` 查看调用栈。
+3. 程序崩溃的位置不一定是错误发生的位置；之前的越界写可能先破坏数据，之后才触发崩溃。
+
+### One Remaining Question
+
+需要继续练习十进制与十六进制转换，并通过实际 GDB 会话熟悉调用栈。
+
+### One Incorrect Prediction and What Corrected It
+
+最初把 `11111111` 解释为 `511`，忽略了它只有 8 bits。使用公式 `2^8 - 1` 后纠正为
+unsigned `255`；按补码解释则为 signed `-1`。
+
+### First Review Task Tomorrow
+
+运行一个会崩溃的最小 C 程序，在 GDB 中使用 `bt`、`frame`、`info args` 和
+`info locals`。
+
+
+## Day 8
+
+### Three Things I Can Explain Without Notes
+
+1. RISC-V 是适合学习和构建 CPU 的规则 ISA；当前真实服务器执行更复杂的 x86-64。
+2. `add` 和 `addi` 在寄存器中计算；`lw` 从内存读取到寄存器；`sw` 从寄存器写入内存。
+3. 数字电路用组合逻辑计算、用寄存器保存状态；多核 NUMA 机器访问本地内存通常比远端
+   内存快。
+
+### One Remaining Question
+
+暂时还不熟悉 PC、条件分支和循环如何组合，需要在后续模拟器课程中逐步掌握。
+
+### One Incorrect Prediction and What Corrected It
+
+最初对 `addi x3, x1, 5` 沿用了上一题答案。重新按照指令语义
+`destination = source + immediate` 计算后，明确每条指令都必须使用当前输入状态。
+
+### First Review Task Tomorrow
+
+闭卷解释 `add`、`addi`、`lw`、`sw` 的数据流方向，并复习本机双 Socket、双 NUMA
+结构。
