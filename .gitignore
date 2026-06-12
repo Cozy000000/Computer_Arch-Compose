@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.bin
+reports/benchmark-*.csv
+reports/benchmark-*.json
+
